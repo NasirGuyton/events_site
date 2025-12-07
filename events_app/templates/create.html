@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>New Event</h1>
+
+<form method="POST" action="{{ url_for('main.create') }}">
+    <p>
+        <label>
+            Event Title: <input type="text" name="title">
+        </label>
+    </p>
+    <p>
+        <label>
+            Event Description: <br>
+            <textarea name="description"></textarea>
+        </label>
+    </p>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    <p>
+        <label>
+            Date: <input type="date" name="date">
+            Time: <input type="time" name="time">
+        </label>
+    </p>
+    <p><input type="submit" value="Add"></p>
+</form>
+{% endblock %}

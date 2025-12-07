@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Events</h1>
+
+<a href="{{ url_for('main.create') }}">+ New Event</a>
+
+<div class="event-container">
+    {% for event in events %}
+        <h3><a href="{{ url_for('main.event_detail', event_id=event.id) }}">{{ event.title }}</a></h3>
+        <p><strong>Date and Time:</strong> {{ event.date_and_time.strftime('%A %B %d, %Y at %I:%M %p') }}</p>
+        <p><strong>Description:</strong> {{ event.description }}</p>
+        <p class="small-text">{{ event.guests|length }} attending</p>
+        <hr>
+    {% else %}
+        <p>No events yet!</p>
+    {% endfor %}
+</div>
+{% endblock %}
